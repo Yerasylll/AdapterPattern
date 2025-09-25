@@ -18,6 +18,7 @@ public class Main {
         if(paymentType.toLowerCase().equals("halyq")){
             paymentProvider = new HalyqAdapter(new HalyqPayment());
         }
+
         else if(paymentType.toLowerCase().equals("kaspi")){
             paymentProvider = new KaspiAdapter(new KaspiPayment());
         }
