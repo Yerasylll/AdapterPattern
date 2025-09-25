@@ -1,9 +1,9 @@
 package com.company.adapter;
 
 import com.company.adaptee.HalyqPayment;
-import com.company.target.IPaymentExecutor;
+import com.company.target.IPaymentProcessor;
 
-public class HalyqAdapter implements IPaymentExecutor {
+public class HalyqAdapter implements IPaymentProcessor {
     private final HalyqPayment halyqPayment;
 
     public HalyqAdapter(HalyqPayment halyqPayment) {

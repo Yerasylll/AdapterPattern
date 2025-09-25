@@ -4,28 +4,16 @@ import com.company.adaptee.HalyqPayment;
 import com.company.adaptee.KaspiPayment;
 import com.company.adapter.HalyqAdapter;
 import com.company.adapter.KaspiAdapter;
-import com.company.target.IPaymentExecutor;
-
-import java.util.Scanner;
+import com.company.target.IPaymentProcessor;
 
 public class Main {
     public static void main(String[] args) {
+        IPaymentProcessor kaspiPaymentProcessor = new KaspiAdapter(new KaspiPayment());
+        kaspiPaymentProcessor.processingPayment(1_000_000);
+        System.out.println();
 
-        IPaymentExecutor paymentProvider = null;
+        IPaymentProcessor halyqPaymentProcessor = new HalyqAdapter(new HalyqPayment());
+        halyqPaymentProcessor.processingPayment(100_000);
 
-        String paymentType = "halyq";
-
-        if(paymentType.toLowerCase().equals("halyq")){
-            paymentProvider = new HalyqAdapter(new HalyqPayment());
-        }
-
-        else if(paymentType.toLowerCase().equals("kaspi")){
-            paymentProvider = new KaspiAdapter(new KaspiPayment());
-        }
-        else {
-            System.out.println("Invalid payment type: " + paymentType);
-        }
-
-        paymentProvider.processingPayment(100_000);
     }
 }

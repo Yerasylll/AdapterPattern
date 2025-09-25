@@ -1,5 +1,5 @@
 package com.company.target;
 
-public interface IPaymentExecutor {
+public interface IPaymentProcessor {
     void processingPayment(double amount);
 }

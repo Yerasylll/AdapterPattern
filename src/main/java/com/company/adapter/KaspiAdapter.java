@@ -1,9 +1,9 @@
 package com.company.adapter;
 
 import com.company.adaptee.KaspiPayment;
-import com.company.target.IPaymentExecutor;
+import com.company.target.IPaymentProcessor;
 
-public class KaspiAdapter implements IPaymentExecutor {
+public class KaspiAdapter implements IPaymentProcessor {
     private final KaspiPayment kaspiPayment;
 
     public KaspiAdapter(KaspiPayment kaspiPayment) {
